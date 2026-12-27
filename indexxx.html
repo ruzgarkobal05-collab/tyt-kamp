@@ -1,0 +1,1318 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 TYT — 152 Günlük Çalışma Programı</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              950: '#070b14',
+              900: '#0b1120',
+              850: '#10182a',
+              800: '#162036',
+              700: '#1f2d4a',
+              600: '#2d4066',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #070b14;
+      color: #e2e8f0;
+      font-family: 'Inter', sans-serif;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0b1120;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1f2d4a;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #2d4066;
+    }
+    .block-checkbox:checked + div .block-title {
+      text-decoration: line-through;
+      color: #64748b;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-indigo-500/30 selection:text-indigo-200">
+
+  <!-- Üst Bilgi & Başlık -->
+  <header class="border-b border-navy-700/70 bg-navy-900/85 backdrop-blur-md sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div>
+        <div class="flex items-center gap-2.5">
+          <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-500/20 text-indigo-400 border border-indigo-500/30 font-bold text-sm">
+            27
+          </span>
+          <h1 class="text-base sm:text-xl font-bold tracking-tight text-slate-100">
+            2027 TYT Gün Gün Çalışma Programı
+          </h1>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-400 mt-0.5">
+          1 Ocak – 1 Haziran 2027 • 152 Gün • Günde 3 Saat (456 Saat) • YouTube Oynatma Listesi Entegreli
+        </p>
+      </div>
+      <div class="flex items-center gap-2 flex-wrap">
+        <button
+          id="findNextDayBtn"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-indigo-200 bg-indigo-600/25 hover:bg-indigo-600/40 border border-indigo-500/40 transition cursor-pointer"
+        >
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+          </svg>
+          Sıradaki Günü Bul
+        </button>
+        <button
+          id="openResetModalBtn"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium text-rose-300 bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/25 transition cursor-pointer"
+        >
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+          </svg>
+          Sıfırla
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-5 sm:py-7 space-y-6">
+
+    <!-- 1) Genel İlerleme Özeti -->
+    <section aria-label="Genel İlerleme Özeti" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+      <div class="rounded-2xl bg-navy-900 border border-navy-700/70 p-4 sm:p-5">
+        <p class="text-xs font-medium text-slate-400">Toplam Program</p>
+        <p class="mt-1.5 text-2xl sm:text-3xl font-bold text-slate-100">152 <span class="text-sm font-normal text-slate-400">gün</span></p>
+        <p class="mt-1 text-xs text-indigo-400">Günde 3 saat • 456 saat</p>
+      </div>
+
+      <div class="rounded-2xl bg-navy-900 border border-navy-700/70 p-4 sm:p-5">
+        <p class="text-xs font-medium text-slate-400">1 Haziran 2027'ye</p>
+        <p id="countdownValue" class="mt-1.5 text-2xl sm:text-3xl font-bold text-sky-400">—</p>
+        <p id="countdownSub" class="mt-1 text-xs text-slate-400">Hedef bitiş tarihi</p>
+      </div>
+
+      <div class="rounded-2xl bg-navy-900 border border-navy-700/70 p-4 sm:p-5">
+        <p class="text-xs font-medium text-slate-400">Tamamlanan Blok</p>
+        <p class="mt-1.5 text-2xl sm:text-3xl font-bold text-emerald-400">
+          <span id="completedBlocksCount">0</span><span class="text-base font-normal text-slate-500"> / <span id="totalBlocksCount">456</span></span>
+        </p>
+        <p class="mt-1 text-xs text-slate-400"><span id="completedDaysCount">0</span> tam gün bitti</p>
+      </div>
+
+      <div class="rounded-2xl bg-navy-900 border border-navy-700/70 p-4 sm:p-5 flex flex-col justify-between">
+        <div class="flex items-center justify-between">
+          <p class="text-xs font-medium text-slate-400">Genel İlerleme</p>
+          <span id="progressPercent" class="text-sm font-bold text-indigo-300">%0</span>
+        </div>
+        <div class="mt-3 w-full h-2.5 rounded-full bg-navy-800 overflow-hidden">
+          <div id="progressBar" class="h-full w-0 rounded-full bg-gradient-to-r from-indigo-500 to-sky-400 transition-all duration-300"></div>
+        </div>
+        <p class="mt-2 text-xs text-slate-400">Otomatik kaydedilir</p>
+      </div>
+    </section>
+
+    <!-- 2) Hızlı Erişim: Oynatma Listelerim -->
+    <section aria-label="Oynatma Listelerim" class="rounded-2xl bg-navy-900 border border-navy-700/70 p-4 sm:p-5">
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="text-sm font-semibold text-slate-100 flex items-center gap-2">
+          <svg class="w-4 h-4 text-rose-500" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+          </svg>
+          Oynatma Listelerim
+        </h2>
+        <span class="text-[11px] text-slate-400">Yeni sekmede açılır</span>
+      </div>
+      <div id="playlistBar" class="flex flex-wrap gap-2"></div>
+    </section>
+
+    <!-- 3) Günlük 3 Saatlik Sabit Blok Zamanlayıcı -->
+    <section aria-label="Günlük Blok Zamanlayıcı" class="rounded-2xl bg-navy-900 border border-navy-700/70 p-4 sm:p-6">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 pb-4 border-b border-navy-700/60">
+        <div>
+          <h2 class="text-base sm:text-lg font-semibold text-slate-100">Günlük 3 Saatlik Blok Zamanlayıcı</h2>
+          <p class="text-xs sm:text-sm text-slate-400 mt-0.5">Çalışmak istediğin bloğu seç ve odaklanmaya başla (Toplam 180 dk).</p>
+        </div>
+        <div class="grid grid-cols-3 gap-2 w-full md:w-auto">
+          <button type="button" data-block="0" class="timer-block-btn px-3 py-2 rounded-xl text-xs font-medium border transition cursor-pointer">
+            <div class="font-semibold">1. Blok</div>
+            <div class="opacity-80">Rutin • 45 dk</div>
+          </button>
+          <button type="button" data-block="1" class="timer-block-btn px-3 py-2 rounded-xl text-xs font-medium border transition cursor-pointer">
+            <div class="font-semibold">2. Blok</div>
+            <div class="opacity-80">Ana Ders • 75 dk</div>
+          </button>
+          <button type="button" data-block="2" class="timer-block-btn px-3 py-2 rounded-xl text-xs font-medium border transition cursor-pointer">
+            <div class="font-semibold">3. Blok</div>
+            <div class="opacity-80">2. Ders • 60 dk</div>
+          </button>
+        </div>
+      </div>
+
+      <div class="mt-5 flex flex-col sm:flex-row items-center justify-between gap-5">
+        <div class="text-center sm:text-left">
+          <span id="activeBlockBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-indigo-500/15 text-indigo-300 border border-indigo-500/25">
+            1. Blok — Rutin (45 dk)
+          </span>
+          <p id="activeBlockDesc" class="text-xs sm:text-sm text-slate-400 mt-2">
+            Paragraf (20-25 soru) + Günlük 5-10 Problem/Geometri ısınması
+          </p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-center gap-4">
+          <div id="timerDisplay" class="font-mono text-4xl sm:text-5xl font-bold tracking-wider text-slate-100 bg-navy-950/70 px-5 py-2.5 rounded-2xl border border-navy-700/70 min-w-[165px] text-center">
+            45:00
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="startPauseBtn" type="button" class="px-5 py-3 rounded-xl text-sm font-semibold bg-indigo-600 hover:bg-indigo-500 text-white shadow-lg shadow-indigo-900/40 transition cursor-pointer min-w-[96px]">
+              Başlat
+            </button>
+            <button id="resetTimerBtn" type="button" class="px-4 py-3 rounded-xl text-sm font-medium bg-navy-800 hover:bg-navy-700 text-slate-200 border border-navy-600/70 transition cursor-pointer">
+              Sıfırla
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-5 w-full h-1.5 rounded-full bg-navy-800 overflow-hidden">
+        <div id="timerProgressBar" class="h-full w-0 rounded-full bg-indigo-500 transition-all duration-500"></div>
+      </div>
+    </section>
+
+    <!-- 4) Sekmeli Alan: Gün Gün Program & Deneme Takibi -->
+    <section class="rounded-2xl bg-navy-900 border border-navy-700/70 overflow-hidden">
+      <!-- Sekme Başlıkları -->
+      <div class="border-b border-navy-700/70 bg-navy-950/40 px-3 sm:px-5 pt-3 flex items-center gap-1.5 overflow-x-auto">
+        <button type="button" data-tab="all" class="tab-btn whitespace-nowrap px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-medium border-b-2 transition cursor-pointer">
+          Tümü (152)
+        </button>
+        <button type="button" data-tab="0" class="tab-btn whitespace-nowrap px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-medium border-b-2 transition cursor-pointer">
+          Ocak (31)
+        </button>
+        <button type="button" data-tab="1" class="tab-btn whitespace-nowrap px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-medium border-b-2 transition cursor-pointer">
+          Şubat (28)
+        </button>
+        <button type="button" data-tab="2" class="tab-btn whitespace-nowrap px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-medium border-b-2 transition cursor-pointer">
+          Mart (31)
+        </button>
+        <button type="button" data-tab="3" class="tab-btn whitespace-nowrap px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-medium border-b-2 transition cursor-pointer">
+          Nisan (30)
+        </button>
+        <button type="button" data-tab="4" class="tab-btn whitespace-nowrap px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-medium border-b-2 transition cursor-pointer">
+          Mayıs / 1 Haz (32)
+        </button>
+        <button type="button" data-tab="deneme" class="tab-btn whitespace-nowrap px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-medium border-b-2 transition cursor-pointer ml-auto">
+          Deneme Takibi
+        </button>
+      </div>
+
+      <!-- Gün Gün Liste Paneli -->
+      <div id="daysPanel" class="p-4 sm:p-6 space-y-5">
+        <!-- Filtre & Arama Barı -->
+        <div class="flex flex-col md:flex-row md:items-center gap-3 justify-between">
+          <div class="relative flex-1 max-w-md">
+            <svg class="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 10a7 7 0 11-14 0 7 7 0 0114 0z"/>
+            </svg>
+            <input
+              id="searchInput"
+              type="text"
+              placeholder="Konu, ders veya gün ara (ör. Üslü, Fizik, Pazar)..."
+              class="w-full rounded-xl bg-navy-950 border border-navy-700 pl-9 pr-3 py-2 text-xs sm:text-sm text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-indigo-500"
+            />
+          </div>
+
+          <div class="flex items-center gap-3 flex-wrap">
+            <label class="inline-flex items-center gap-2 text-xs sm:text-sm text-slate-300 cursor-pointer select-none">
+              <input id="onlyIncompleteToggle" type="checkbox" class="h-4 w-4 rounded accent-indigo-500 cursor-pointer" />
+              Sadece Tamamlanmamış Günler
+            </label>
+            <span id="visibleCountBadge" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-navy-800 text-slate-300 border border-navy-700">
+              0 gün gösteriliyor
+            </span>
+          </div>
+        </div>
+
+        <!-- Gün Kartları -->
+        <div id="daysGrid" class="grid grid-cols-1 lg:grid-cols-2 gap-4"></div>
+
+        <div id="daysEmptyState" class="hidden rounded-2xl border border-dashed border-navy-700 p-10 text-center text-sm text-slate-400">
+          Filtre veya aramaya uygun gün bulunamadı.
+        </div>
+      </div>
+
+      <!-- Deneme Takip Paneli -->
+      <div id="denemePanel" class="hidden p-4 sm:p-6 space-y-6">
+        <div class="rounded-2xl bg-indigo-500/10 border border-indigo-500/25 p-4 flex items-start gap-3">
+          <div class="mt-0.5 h-8 w-8 rounded-lg bg-indigo-500/20 text-indigo-300 flex items-center justify-center shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+          </div>
+          <div>
+            <h3 class="text-sm font-semibold text-indigo-200">Hafta Sonu & Deneme Kuralı</h3>
+            <p class="text-xs sm:text-sm text-slate-300 mt-1 leading-relaxed">
+              <strong>Cumartesi:</strong> Konu yükünü azalt, hafta içi kalan eksik testleri kapat.<br />
+              <strong>Pazar:</strong> Mart ortasından itibaren her hafta TYT genel denemesi çöz ve ardından en az <strong>45 dakika</strong> yanlış/boş analizi yaparak netlerini kaydet.
+            </p>
+          </div>
+        </div>
+
+        <form id="examForm" class="rounded-2xl bg-navy-950/60 border border-navy-700/70 p-4 sm:p-5 space-y-4">
+          <h4 class="text-sm font-semibold text-slate-100">Yeni TYT Deneme Kaydı Ekle</h4>
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+            <div class="col-span-2 sm:col-span-1 lg:col-span-2">
+              <label for="examDate" class="block text-xs text-slate-400 mb-1">Tarih</label>
+              <input id="examDate" type="date" required class="w-full rounded-xl bg-navy-900 border border-navy-700 px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-indigo-500" />
+            </div>
+            <div>
+              <label for="netTr" class="block text-xs text-slate-400 mb-1">Türkçe (/40)</label>
+              <input id="netTr" type="number" step="0.25" min="-10" max="40" placeholder="0" required class="w-full rounded-xl bg-navy-900 border border-navy-700 px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-indigo-500" />
+            </div>
+            <div>
+              <label for="netSos" class="block text-xs text-slate-400 mb-1">Sosyal (/20)</label>
+              <input id="netSos" type="number" step="0.25" min="-5" max="20" placeholder="0" required class="w-full rounded-xl bg-navy-900 border border-navy-700 px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-indigo-500" />
+            </div>
+            <div>
+              <label for="netMat" class="block text-xs text-slate-400 mb-1">Matematik (/40)</label>
+              <input id="netMat" type="number" step="0.25" min="-10" max="40" placeholder="0" required class="w-full rounded-xl bg-navy-900 border border-navy-700 px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-indigo-500" />
+            </div>
+            <div>
+              <label for="netFen" class="block text-xs text-slate-400 mb-1">Fen (/20)</label>
+              <input id="netFen" type="number" step="0.25" min="-5" max="20" placeholder="0" required class="w-full rounded-xl bg-navy-900 border border-navy-700 px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-indigo-500" />
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-1">
+            <p class="text-xs text-slate-400">
+              Hesaplanan Toplam Net: <span id="liveTotalNet" class="text-sm font-bold text-emerald-400 ml-1">0.00</span> / 120
+            </p>
+            <button type="submit" class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-emerald-600 hover:bg-emerald-500 text-white transition cursor-pointer">
+              Denemeyi Kaydet
+            </button>
+          </div>
+        </form>
+
+        <div class="rounded-2xl border border-navy-700/70 overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-navy-950/80 text-xs font-semibold text-slate-400 border-b border-navy-700/70">
+                  <th class="px-4 py-3">Tarih</th>
+                  <th class="px-4 py-3 text-center">Türkçe</th>
+                  <th class="px-4 py-3 text-center">Sosyal</th>
+                  <th class="px-4 py-3 text-center">Matematik</th>
+                  <th class="px-4 py-3 text-center">Fen</th>
+                  <th class="px-4 py-3 text-center text-emerald-400">Toplam Net</th>
+                  <th class="px-4 py-3 text-right">İşlem</th>
+                </tr>
+              </thead>
+              <tbody id="examTableBody" class="divide-y divide-navy-800 text-sm"></tbody>
+            </table>
+          </div>
+          <div id="examEmptyState" class="p-8 text-center text-xs sm:text-sm text-slate-500">
+            Henüz deneme kaydı eklenmedi. İlk Pazar denemeni yukarıdan ekleyebilirsin.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="text-center text-xs text-slate-500 pb-6">
+      1 Ocak – 1 Haziran 2027 • 152 Günlük TYT Takip Paneli • Tüm veriler tarayıcında (localStorage) saklanır.
+    </footer>
+  </main>
+
+  <!-- Özel Onay Modalı -->
+  <div id="resetModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
+    <div class="w-full max-w-sm rounded-2xl bg-navy-900 border border-navy-700 p-6 shadow-2xl">
+      <h3 class="text-base font-bold text-slate-100">Tüm veriler sıfırlansın mı?</h3>
+      <p class="text-xs sm:text-sm text-slate-400 mt-2 leading-relaxed">
+        İşaretlediğin tüm günlük bloklar, kişisel notların ve TYT deneme kayıtların kalıcı olarak silinecek.
+      </p>
+      <div class="mt-5 flex items-center justify-end gap-2">
+        <button id="cancelResetBtn" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-navy-800 hover:bg-navy-700 text-slate-200 border border-navy-700 transition cursor-pointer">
+          Vazgeç
+        </button>
+        <button id="confirmResetBtn" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-rose-600 hover:bg-rose-500 text-white transition cursor-pointer">
+          Evet, Sıfırla
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Bildirimi -->
+  <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-navy-800 border border-indigo-500/40 text-xs sm:text-sm font-medium text-slate-100 shadow-xl"></div>
+
+  <script>
+    // --- 7 YouTube Oynatma Listesi ---
+    const PLAYLISTS = {
+      mat: {
+        name: 'Matematik',
+        url: 'https://youtube.com/playlist?list=PL2wqvRc1FjTlt-yzGniaw8APzbPI4fTxm&si=GjtoWCHHNhaV0Dm1',
+        badge: 'bg-indigo-500/15 text-indigo-300 border-indigo-500/30 hover:bg-indigo-500/25'
+      },
+      tr: {
+        name: 'Türkçe',
+        url: 'https://youtube.com/playlist?list=PLL4Uzg_MGO2J74Fma5G2VblIJV21t5s9W&si=Qd4uV9PcA_vA1ham',
+        badge: 'bg-sky-500/15 text-sky-300 border-sky-500/30 hover:bg-sky-500/25'
+      },
+      fizik: {
+        name: 'Fizik',
+        url: 'https://youtube.com/playlist?list=PLhhV4F6NB0-uEPdZncMf_qb0tSKyBM-Lf&si=hC78EDxu4oxbZpXy',
+        badge: 'bg-cyan-500/15 text-cyan-300 border-cyan-500/30 hover:bg-cyan-500/25'
+      },
+      kimya: {
+        name: 'Kimya',
+        url: 'https://youtube.com/playlist?list=PLB0hn7Hw33ssbcLtCDjnzgIWIALTQH-Mn&si=WPbksFnq_16in5n6',
+        badge: 'bg-amber-500/15 text-amber-300 border-amber-500/30 hover:bg-amber-500/25'
+      },
+      biyoloji: {
+        name: 'Biyoloji',
+        url: 'https://youtube.com/playlist?list=PL87vBAl7SzvzqiYcuIxz7ptFykyE2qYS_&si=-XYOPEbuZRqWsdCa',
+        badge: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30 hover:bg-emerald-500/25'
+      },
+      tarih: {
+        name: 'Tarih',
+        url: 'https://youtube.com/playlist?list=PLFBxAddti7xo&si=TuwQMg3riq_mN-uY',
+        badge: 'bg-orange-500/15 text-orange-300 border-orange-500/30 hover:bg-orange-500/25'
+      },
+      cografya: {
+        name: 'Coğrafya',
+        url: 'https://youtube.com/playlist?list=PLnBnugScc-7J3C3CJCelCOWIwUezzxBZI&si=Pmg3YB5Wh5H7b5_P',
+        badge: 'bg-violet-500/15 text-violet-300 border-violet-500/30 hover:bg-violet-500/25'
+      }
+    };
+
+    // --- Depolama Anahtarları ---
+    const STORAGE_KEY_BLOCKS = 'tyt2027_152_blocks_v2';
+    const STORAGE_KEY_NOTES = 'tyt2027_152_notes_v2';
+    const STORAGE_KEY_EXAMS = 'tyt2027_exams_v1';
+    const STORAGE_KEY_CUSTOM_LINKS = 'tyt2027_custom_links_v1';
+
+    // --- Zamanlayıcı Blokları ---
+    const TIMER_BLOCKS = [
+      { label: '1. Blok — Rutin (45 dk)', desc: 'Paragraf (20-25 soru) + Günlük 5-10 Problem/Geometri ısınması', seconds: 45 * 60 },
+      { label: '2. Blok — Ana Ders (75 dk)', desc: 'TYT Matematik / Geometri konu videosu + temel/orta soru çözümü', seconds: 75 * 60 },
+      { label: '3. Blok — İkinci Ders (60 dk)', desc: 'Türkçe Dil Bilgisi, Tarih, Coğrafya, Fizik, Kimya veya Biyoloji', seconds: 60 * 60 }
+    ];
+
+    // --- Konu Havuzları (152 gün boyunca ilerleyecek şekilde) ---
+    const MAT_TOPICS = [
+      'Temel Kavramlar - 1 (Sayı Kümeleri)',
+      'Temel Kavramlar - 2 (Tek/Çift, Pozitif/Negatif)',
+      'Temel Kavramlar - 3 (Ardışık Sayılar & Faktöriyel)',
+      'Sayı Basamakları & Çözümleme',
+      'Bölme ve Bölünebilme Kuralları',
+      'Asal Çarpanlar & Pozitif Bölen Sayısı',
+      'EBOB - EKOK Temelleri & Problemleri',
+      'Rasyonel Sayılar & Ondalık Gösterim',
+      'Birinci Dereceden Denklemler',
+      'Basit Eşitsizlikler',
+      'Mutlak Değer - 1 (Temel Özellikler)',
+      'Mutlak Değer - 2 (Denklem & Eşitsizlik)',
+      'Üslü Sayılar - 1 (Kurallar)',
+      'Üslü Sayılar - 2 (Denklemler & Yeni Nesil)',
+      'Köklü Sayılar - 1 (İşlemler)',
+      'Köklü Sayılar - 2 (Eşlenik & Sıralama)',
+      'Çarpanlara Ayırma - 1 (Özdeşlikler)',
+      'Çarpanlara Ayırma - 2 (Sadeleştirme)',
+      'Oran ve Orantı',
+      'Sayı Problemleri - 1',
+      'Sayı Problemleri - 2',
+      'Kesir Problemleri',
+      'Yaş Problemleri',
+      'İşçi Problemleri',
+      'Yüzde Problemleri',
+      'Kâr - Zarar Problemleri',
+      'Karışım Problemleri',
+      'Hareket (Hız) Problemleri - 1',
+      'Hareket (Hız) Problemleri - 2',
+      'Grafik & Rutin Olmayan Problemler',
+      'Kümeler - 1 (İşlemler)',
+      'Kümeler - 2 (Problemler)',
+      'Mantık (Önermeler & Bağlaçlar)',
+      'Fonksiyonlar - 1 (TYT Düzeyi)',
+      'Fonksiyonlar - 2 (Grafik Okuma)',
+      'Polinomlar (TYT Düzeyi)',
+      'Veri & İstatistik (Mod, Medyan, Ort.)',
+      'Permütasyon & Sayma İlkeleri',
+      'Kombinasyon',
+      'Olasılık',
+      'Geometri: Doğruda Açılar',
+      'Geometri: Üçgende Açılar',
+      'Geometri: Dik Üçgen & Pisagor',
+      'Geometri: İkizkenar & Eşkenar Üçgen',
+      'Geometri: Açıortay & Kenarortay',
+      'Geometri: Üçgende Benzerlik',
+      'Geometri: Üçgende Alan',
+      'Geometri: Çokgenler & Dörtgenler',
+      'Geometri: Paralelkenar & Eşkenar Dörtgen',
+      'Geometri: Dikdörtgen, Kare & Yamuk',
+      'Geometri: Çember ve Daire',
+      'Geometri: Katı Cisimler (Prizma/Silindir)'
+    ];
+
+    const SECOND_SUBJECT_TOPICS = {
+      tr: [
+        'Sözcükte Anlam & Deyimler',
+        'Cümlede Anlam & Anlam İlişkileri',
+        'Paragraf Taktikleri: Ana Düşünce',
+        'Ses Bilgisi (Ünlü/Ünsüz Olayları)',
+        'Yazım Kuralları - 1 (Büyük Harfler & De/Ki)',
+        'Yazım Kuralları - 2 (Birleşik Kelimeler)',
+        'Noktalama İşaretleri - 1 (Virgül & Noktalı Virgül)',
+        'Noktalama İşaretleri - 2 (İki Nokta, Tırnak)',
+        'Sözcükte Yapı (Kök & Ekler)',
+        'İsimler, Sıfatlar & Zamirler',
+        'Zarflar, Edat, Bağlaç & Ünlem',
+        'Fiiller & Fiilimsiler',
+        'Cümlenin Ögeleri',
+        'Fiilde Çatı & Cümle Türleri',
+        'Anlatım Bozukluğu & Karma Tekrar'
+      ],
+      tarih: [
+        'Tarih ve Zaman',
+        'İnsanlığın İlk Dönemleri',
+        'Orta Çağda Dünya & İlk Türk Devletleri',
+        'İslam Medeniyetinin Doğuşu',
+        'Türklerin İslamiyeti Kabulü & Selçuklular',
+        'Beylikten Devlete Osmanlı Siyaseti',
+        'Osmanlı Kuruluş & Yükselme Özeti',
+        'Osmanlı Kültür ve Medeniyeti',
+        'XX. Yüzyıl Başlarında Osmanlı',
+        'Kurtuluş Savaşı Hazırlık & Cepheler',
+        'Atatürkçülük ve Türk İnkılabı'
+      ],
+      cografya: [
+        'Doğa ve İnsan',
+        'Dünyanın Şekli ve Hareketleri',
+        'Coğrafi Konum & Harita Bilgisi',
+        'Atmosfer, Sıcaklık ve Basınç',
+        'Nem, Yağış ve İklim Tipleri',
+        'Türkiye’nin İklimi',
+        'İç Kuvvetler & Dış Kuvvetler',
+        'Nüfus, Yerleşme ve Göç',
+        'Ekonomik Faaliyetler & Bölgeler',
+        'Doğal Afetler & Çevre'
+      ],
+      fizik: [
+        'Fizik Bilimine Giriş',
+        'Madde ve Özellikleri (Özkütle, Dayanıklılık)',
+        'Hareket ve Kuvvet - Temel Kavramlar',
+        'Newton’un Hareket Yasaları',
+        'İş, Güç ve Enerji',
+        'Isı, Sıcaklık ve Genleşme',
+        'Basınç (Katı, Sıvı, Gaz)',
+        'Kaldırma Kuvveti',
+        'Elektrostatik & Elektrik Akımı',
+        'Dalgalar ve Optik Temelleri'
+      ],
+      kimya: [
+        'Kimya Bilimi & Güvenlik',
+        'Atom ve Periyodik Sistem',
+        'Kimyasal Türler Arası Etkileşimler',
+        'Maddenin Halleri (Katı, Sıvı, Gaz)',
+        'Doğa ve Kimya',
+        'Kimyanın Temel Kanunları & Mol',
+        'Kimyasal Tepkimeler ve Hesaplamalar',
+        'Karışımlar ve Ayırma Yöntemleri',
+        'Asitler, Bazlar ve Tuzlar',
+        'Kimya Her Yerde'
+      ],
+      biyoloji: [
+        'Canlıların Ortak Özellikleri',
+        'Canlıların Temel Bileşenleri (İnorganik/Organik)',
+        'Hücre ve Organeller',
+        'Hücre Zarından Madde Geçişleri',
+        'Canlıların Sınıflandırılması',
+        'Hücre Bölünmeleri (Mitoz & Mayoz)',
+        'Kalıtımın Genel İlkeleri',
+        'Ekosistem Ekolojisi & Güncel Çevre'
+      ]
+    };
+
+    const MONTH_NAMES = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran'];
+    const DAY_NAMES = ['Pazar', 'Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi'];
+
+    // --- 152 Günlük Program Oluşturucu ---
+    function generateDays() {
+      const days = [];
+      const start = new Date(2027, 0, 1); // 1 Ocak 2027 Cuma
+      const end = new Date(2027, 5, 1);   // 1 Haziran 2027 Salı
+
+      const rotation = ['tr', 'tarih', 'fizik', 'cografya', 'kimya', 'biyoloji'];
+      let matIdx = 0;
+      let weekdayCount = 0;
+      const subjCounters = { tr: 0, tarih: 0, cografya: 0, fizik: 0, kimya: 0, biyoloji: 0 };
+
+      for (let d = new Date(start), dayNum = 1; d <= end; d.setDate(d.getDate() + 1), dayNum++) {
+        const current = new Date(d);
+        const dow = current.getDay(); // 0=Pazar, 6=Cumartesi
+        const month = current.getMonth(); // 0=Ocak .. 5=Haziran
+        const dateNum = current.getDate();
+        const iso = `${current.getFullYear()}-${String(month + 1).padStart(2, '0')}-${String(dateNum).padStart(2, '0')}`;
+        const label = `${dateNum} ${MONTH_NAMES[month]} ${DAY_NAMES[dow]}`;
+        // Tab indeksi: 0=Ocak, 1=Şubat, 2=Mart, 3=Nisan, 4=Mayıs+1 Haziran
+        const tabIndex = month >= 4 ? 4 : month;
+
+        let blocks = [];
+        let dayType = 'Hafta İçi';
+
+        if (dow === 6) {
+          // Cumartesi: Eksik test kapatma & haftalık tekrar
+          dayType = 'Cumartesi • Tekrar';
+          blocks = [
+            {
+              id: `d${dayNum}_b1`,
+              title: '1. Blok (45 dk) — Rutin',
+              desc: 'Haftalık 25 paragraf + yanlış defteri tekrarı',
+              playlists: ['tr']
+            },
+            {
+              id: `d${dayNum}_b2`,
+              title: '2. Blok (75 dk) — Matematik Telafi',
+              desc: 'Hafta içi eksik kalan Matematik/Geometri testlerini kapat',
+              playlists: ['mat']
+            },
+            {
+              id: `d${dayNum}_b3`,
+              title: '3. Blok (60 dk) — Genel Tekrar',
+              desc: 'Türkçe / Sosyal / Fen kısa özet videosu ve eksik soru çözümü',
+              playlists: [rotation[dayNum % rotation.length]]
+            }
+          ];
+        } else if (dow === 0) {
+          // Pazar: TYT Denemesi + Analiz (Mart ortasından itibaren tam deneme)
+          const isFullExamPhase = (month === 2 && dateNum >= 14) || month >= 3;
+          dayType = isFullExamPhase ? 'Pazar • TYT Deneme' : 'Pazar • Mini Deneme & Analiz';
+          blocks = [
+            {
+              id: `d${dayNum}_b1`,
+              title: isFullExamPhase ? '1. Blok (45 dk) — Deneme Öncesi/Paragraf' : '1. Blok (45 dk) — Türkçe Tarama',
+              desc: isFullExamPhase ? 'TYT genel denemesine hazırlık ve Türkçe ısınma' : 'Süre tutarak 25-30 soru paragraf + anlam bilgisi testi',
+              playlists: ['tr']
+            },
+            {
+              id: `d${dayNum}_b2`,
+              title: isFullExamPhase ? '2. Blok (75 dk) — TYT Genel Deneme' : '2. Blok (75 dk) — Matematik Tarama',
+              desc: isFullExamPhase ? 'Genel TYT denemesi çöz (süre tutarak, eksiksiz)' : 'Haftanın konularından karma Matematik deneme/testi',
+              playlists: ['mat']
+            },
+            {
+              id: `d${dayNum}_b3`,
+              title: '3. Blok (60 dk) — 45 dk Hata Analizi',
+              desc: 'Yanlış ve boşları tek tek incele, Deneme Takibi sekmesine netini kaydet',
+              playlists: ['fizik', 'tarih']
+            }
+          ];
+        } else {
+          // Hafta İçi
+          const subjKey = rotation[weekdayCount % rotation.length];
+          const subjTopics = SECOND_SUBJECT_TOPICS[subjKey];
+          const subjTopic = subjTopics[subjCounters[subjKey] % subjTopics.length];
+          subjCounters[subjKey]++;
+
+          const isReviewPhase = dayNum > 104; // Nisan sonu - Mayıs: branş & tekrar
+          const matTopic = isReviewPhase
+            ? `Karma Tekrar & Branş Denemesi (${MAT_TOPICS[matIdx % MAT_TOPICS.length]})`
+            : MAT_TOPICS[matIdx % MAT_TOPICS.length];
+          matIdx++;
+          weekdayCount++;
+
+          blocks = [
+            {
+              id: `d${dayNum}_b1`,
+              title: '1. Blok (45 dk) — Rutin',
+              desc: '20-25 Paragraf sorusu + 5-10 Problem/Geometri ısınması',
+              playlists: ['tr', 'mat']
+            },
+            {
+              id: `d${dayNum}_b2`,
+              title: '2. Blok (75 dk) — Matematik / Geometri',
+              desc: `${matTopic} — konu videosu + soru çözümü`,
+              playlists: ['mat']
+            },
+            {
+              id: `d${dayNum}_b3`,
+              title: `3. Blok (60 dk) — ${PLAYLISTS[subjKey].name}`,
+              desc: `${subjTopic} — oynatma listesinden izle ve not çıkar`,
+              playlists: [subjKey]
+            }
+          ];
+        }
+
+        days.push({
+          dayNum,
+          iso,
+          label,
+          tabIndex,
+          dayType,
+          dow,
+          blocks
+        });
+      }
+      return days;
+    }
+
+    const ALL_DAYS = generateDays();
+
+    // --- Durum (State) ---
+    let completedBlocks = loadJSON(STORAGE_KEY_BLOCKS, {});
+    let dayNotes = loadJSON(STORAGE_KEY_NOTES, {});
+    let exams = loadJSON(STORAGE_KEY_EXAMS, []);
+    let customLinks = loadJSON(STORAGE_KEY_CUSTOM_LINKS, {});
+    let activeTab = '0'; // 'all', '0'..'4' veya 'deneme'
+    let searchQuery = '';
+    let onlyIncomplete = false;
+    let editingLinkBlockId = null;
+
+    // Zamanlayıcı
+    let activeBlockIndex = 0;
+    let remainingSeconds = TIMER_BLOCKS[0].seconds;
+    let timerInterval = null;
+    let isRunning = false;
+
+    // --- Yardımcı Fonksiyonlar ---
+    function loadJSON(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch {
+        return fallback;
+      }
+    }
+
+    function saveBlocks() {
+      localStorage.setItem(STORAGE_KEY_BLOCKS, JSON.stringify(completedBlocks));
+    }
+
+    function saveNotes() {
+      localStorage.setItem(STORAGE_KEY_NOTES, JSON.stringify(dayNotes));
+    }
+
+    function saveExams() {
+      localStorage.setItem(STORAGE_KEY_EXAMS, JSON.stringify(exams));
+    }
+
+    function saveCustomLinks() {
+      localStorage.setItem(STORAGE_KEY_CUSTOM_LINKS, JSON.stringify(customLinks));
+    }
+
+    function escapeAttr(str) {
+      return String(str || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    let toastTimeout = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => el.classList.add('hidden'), 2400);
+    }
+
+    // --- Oynatma Listesi Barını Render Et ---
+    function renderPlaylistBar() {
+      const bar = document.getElementById('playlistBar');
+      bar.innerHTML = Object.values(PLAYLISTS).map(pl => `
+        <a
+          href="${pl.url}"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium border transition ${pl.badge}"
+        >
+          <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+          </svg>
+          ${pl.name}
+        </a>
+      `).join('');
+    }
+
+    // --- Geri Sayım & Genel İlerleme ---
+    function updateCountdown() {
+      const target = new Date('2027-06-01T00:00:00');
+      const now = new Date();
+      const diffMs = target - now;
+      const valEl = document.getElementById('countdownValue');
+      const subEl = document.getElementById('countdownSub');
+
+      if (diffMs <= 0) {
+        valEl.textContent = 'Tamamlandı';
+        subEl.textContent = '1 Haziran 2027 hedefine ulaşıldı';
+        return;
+      }
+      const daysLeft = Math.ceil(diffMs / (1000 * 60 * 60 * 24));
+      valEl.innerHTML = `${daysLeft} <span class="text-sm font-normal text-slate-400">gün</span>`;
+      subEl.textContent = '1 Haziran 2027 hedefi';
+    }
+
+    function updateOverallProgress() {
+      const totalBlocks = ALL_DAYS.length * 3; // 456
+      let doneBlocks = 0;
+      let doneDays = 0;
+
+      ALL_DAYS.forEach(day => {
+        let dayDone = 0;
+        day.blocks.forEach(b => {
+          if (completedBlocks[b.id]) {
+            doneBlocks++;
+            dayDone++;
+          }
+        });
+        if (dayDone === 3) doneDays++;
+      });
+
+      const pct = totalBlocks === 0 ? 0 : Math.round((doneBlocks / totalBlocks) * 100);
+      document.getElementById('completedBlocksCount').textContent = doneBlocks;
+      document.getElementById('totalBlocksCount').textContent = totalBlocks;
+      document.getElementById('completedDaysCount').textContent = doneDays;
+      document.getElementById('progressPercent').textContent = `%${pct}`;
+      document.getElementById('progressBar').style.width = `${pct}%`;
+    }
+
+    // --- Zamanlayıcı ---
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function renderTimer() {
+      const block = TIMER_BLOCKS[activeBlockIndex];
+      document.getElementById('activeBlockBadge').textContent = block.label;
+      document.getElementById('activeBlockDesc').textContent = block.desc;
+      document.getElementById('timerDisplay').textContent = formatTime(remainingSeconds);
+
+      const elapsed = block.seconds - remainingSeconds;
+      const pct = Math.min(100, Math.max(0, (elapsed / block.seconds) * 100));
+      document.getElementById('timerProgressBar').style.width = `${pct}%`;
+      document.getElementById('startPauseBtn').textContent = isRunning ? 'Duraklat' : 'Başlat';
+
+      document.querySelectorAll('.timer-block-btn').forEach(btn => {
+        const idx = Number(btn.dataset.block);
+        if (idx === activeBlockIndex) {
+          btn.className = 'timer-block-btn px-3 py-2 rounded-xl text-xs font-medium border transition cursor-pointer bg-indigo-600/20 border-indigo-500/60 text-indigo-200';
+        } else {
+          btn.className = 'timer-block-btn px-3 py-2 rounded-xl text-xs font-medium border transition cursor-pointer bg-navy-950/60 border-navy-700/70 text-slate-400 hover:text-slate-200 hover:border-navy-600';
+        }
+      });
+    }
+
+    function stopTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      isRunning = false;
+    }
+
+    function selectTimerBlock(idx) {
+      stopTimer();
+      activeBlockIndex = idx;
+      remainingSeconds = TIMER_BLOCKS[idx].seconds;
+      renderTimer();
+    }
+
+    function toggleTimer() {
+      if (isRunning) {
+        stopTimer();
+        renderTimer();
+        return;
+      }
+      if (remainingSeconds <= 0) remainingSeconds = TIMER_BLOCKS[activeBlockIndex].seconds;
+      isRunning = true;
+      timerInterval = setInterval(() => {
+        remainingSeconds--;
+        if (remainingSeconds <= 0) {
+          remainingSeconds = 0;
+          stopTimer();
+          showToast(`${TIMER_BLOCKS[activeBlockIndex].label} tamamlandı!`);
+        }
+        renderTimer();
+      }, 1000);
+      renderTimer();
+    }
+
+    // --- Sekmeler ve Gün Kartları ---
+    function renderTabs() {
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const tab = btn.dataset.tab;
+        const isActive = tab === activeTab;
+        btn.className = `tab-btn whitespace-nowrap px-4 py-2.5 rounded-t-xl text-xs sm:text-sm border-b-2 transition cursor-pointer ${
+          isActive
+            ? 'font-semibold border-indigo-500 text-indigo-300 bg-navy-900'
+            : 'font-medium border-transparent text-slate-400 hover:text-slate-200'
+        } ${tab === 'deneme' ? 'ml-auto' : ''}`;
+      });
+
+      const daysPanel = document.getElementById('daysPanel');
+      const denemePanel = document.getElementById('denemePanel');
+
+      if (activeTab === 'deneme') {
+        daysPanel.classList.add('hidden');
+        denemePanel.classList.remove('hidden');
+        renderExams();
+      } else {
+        denemePanel.classList.add('hidden');
+        daysPanel.classList.remove('hidden');
+        renderDays();
+      }
+    }
+
+    function renderDays() {
+      const grid = document.getElementById('daysGrid');
+      const emptyState = document.getElementById('daysEmptyState');
+      const q = searchQuery.trim().toLowerCase();
+
+      const filtered = ALL_DAYS.filter(day => {
+        if (activeTab !== 'all' && String(day.tabIndex) !== activeTab) return false;
+        const doneCount = day.blocks.filter(b => completedBlocks[b.id]).length;
+        if (onlyIncomplete && doneCount === 3) return false;
+        if (q) {
+          const hay = [
+            `gün ${day.dayNum}`,
+            day.label,
+            day.dayType,
+            ...day.blocks.map(b => `${b.title} ${b.desc}`),
+            dayNotes[day.dayNum] || ''
+          ].join(' ').toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('visibleCountBadge').textContent = `${filtered.length} gün gösteriliyor`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+      emptyState.classList.add('hidden');
+
+      grid.innerHTML = filtered.map(day => {
+        const doneCount = day.blocks.filter(b => completedBlocks[b.id]).length;
+        const isComplete = doneCount === 3;
+        const typeColor = day.dow === 0
+          ? 'bg-rose-500/15 text-rose-300 border-rose-500/30'
+          : day.dow === 6
+            ? 'bg-amber-500/15 text-amber-300 border-amber-500/30'
+            : 'bg-indigo-500/15 text-indigo-300 border-indigo-500/25';
+
+        const blocksHTML = day.blocks.map(block => {
+          const checked = !!completedBlocks[block.id];
+          const primaryKey = block.playlists[0] || 'mat';
+          const primaryPl = PLAYLISTS[primaryKey];
+          const searchTopic = encodeURIComponent(`TYT ${primaryPl.name} ${block.desc.split('—')[0].trim()}`);
+          const searchUrl = `https://www.youtube.com/results?search_query=${searchTopic}`;
+          const savedUrl = customLinks[block.id] || '';
+          const isEditingLink = editingLinkBlockId === block.id;
+
+          const extraLinksHTML = block.playlists.slice(1).map(key => {
+            const pl = PLAYLISTS[key];
+            return `
+              <a
+                href="${pl.url}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-medium border transition ${pl.badge}"
+              >
+                <svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                </svg>
+                ${pl.name} Listesi
+              </a>
+            `;
+          }).join('');
+
+          return `
+            <div class="rounded-xl border p-3 transition ${
+              checked
+                ? 'bg-navy-950/60 border-navy-800/80'
+                : 'bg-navy-850/70 border-navy-700/60 hover:border-indigo-500/35'
+            }">
+              <label class="flex items-start gap-2.5 cursor-pointer">
+                <input
+                  type="checkbox"
+                  class="block-checkbox mt-0.5 h-4 w-4 rounded accent-indigo-500 cursor-pointer shrink-0"
+                  data-block-id="${block.id}"
+                  ${checked ? 'checked' : ''}
+                />
+                <div class="min-w-0 flex-1">
+                  <div class="block-title text-xs sm:text-sm font-semibold text-slate-100 leading-snug">
+                    ${block.title}
+                  </div>
+                  <p class="text-xs text-slate-400 mt-0.5 leading-relaxed">${block.desc}</p>
+                </div>
+              </label>
+
+              <div class="mt-2.5 pl-6 flex flex-wrap items-center gap-1.5">
+                <a
+                  href="${primaryPl.url}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-semibold border transition ${primaryPl.badge}"
+                >
+                  <svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                  </svg>
+                  Listeyi Aç
+                </a>
+
+                ${extraLinksHTML}
+
+                <a
+                  href="${searchUrl}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-medium bg-navy-900 hover:bg-navy-800 text-slate-300 border border-navy-700 transition"
+                >
+                  <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 10a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                  </svg>
+                  Videoyu Bul
+                </a>
+
+                ${savedUrl ? `
+                  <a
+                    href="${escapeAttr(savedUrl)}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-semibold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30 transition"
+                  >
+                    <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/>
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
+                    Videoyu Aç
+                  </a>
+                ` : ''}
+
+                <button
+                  type="button"
+                  data-edit-link-id="${block.id}"
+                  title="Tekil video linki ekle veya düzenle"
+                  class="edit-link-btn inline-flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-medium bg-navy-950 hover:bg-navy-800 text-slate-400 hover:text-indigo-300 border border-navy-700 transition cursor-pointer"
+                >
+                  <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/>
+                  </svg>
+                  ${savedUrl ? 'Düzenle' : 'Link Ekle'}
+                </button>
+              </div>
+
+              ${isEditingLink ? `
+                <div class="mt-2.5 pl-6 flex flex-col sm:flex-row gap-2">
+                  <input
+                    type="url"
+                    id="link-input-${block.id}"
+                    value="${escapeAttr(savedUrl)}"
+                    placeholder="https://www.youtube.com/watch?v=..."
+                    class="flex-1 rounded-lg bg-navy-950 border border-indigo-500/50 px-2.5 py-1.5 text-xs text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-indigo-400"
+                  />
+                  <div class="flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      data-save-link-id="${block.id}"
+                      class="save-link-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white transition cursor-pointer"
+                    >
+                      Kaydet
+                    </button>
+                    <button
+                      type="button"
+                      class="cancel-link-btn px-2.5 py-1.5 rounded-lg text-xs font-medium bg-navy-800 hover:bg-navy-700 text-slate-300 transition cursor-pointer"
+                    >
+                      İptal
+                    </button>
+                  </div>
+                </div>
+              ` : ''}
+            </div>
+          `;
+        }).join('');
+
+        const noteVal = (dayNotes[day.dayNum] || '').replace(/"/g, '&quot;');
+
+        return `
+          <article id="day-card-${day.dayNum}" class="rounded-2xl border p-4 flex flex-col gap-3 transition ${
+            isComplete
+              ? 'bg-navy-950/50 border-emerald-500/35'
+              : 'bg-navy-900 border-navy-700/70'
+          }">
+            <div class="flex items-start justify-between gap-2 pb-2 border-b border-navy-700/60">
+              <div>
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="text-xs font-bold text-indigo-400">GÜN ${day.dayNum}</span>
+                  <h3 class="text-sm sm:text-base font-bold text-slate-100">${day.label}</h3>
+                </div>
+                <span class="inline-flex mt-1 items-center px-2 py-0.5 rounded-md text-[11px] font-medium border ${typeColor}">
+                  ${day.dayType}
+                </span>
+              </div>
+              <span class="shrink-0 inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold ${
+                isComplete
+                  ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30'
+                  : 'bg-navy-800 text-slate-300 border border-navy-700'
+              }">
+                ${doneCount} / 3
+              </span>
+            </div>
+
+            <div class="space-y-2.5">
+              ${blocksHTML}
+            </div>
+
+            <div class="pt-1">
+              <textarea
+                rows="2"
+                data-note-day="${day.dayNum}"
+                placeholder="Bugün için kişisel notun (çözülen test, video dakikası, eksik konu)..."
+                class="day-note w-full rounded-xl bg-navy-950/80 border border-navy-700/70 px-3 py-2 text-xs text-slate-200 placeholder:text-slate-500 focus:outline-none focus:border-indigo-500 resize-none"
+              >${dayNotes[day.dayNum] || ''}</textarea>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      // Checkbox olayları
+      grid.querySelectorAll('.block-checkbox').forEach(cb => {
+        cb.addEventListener('change', (e) => {
+          const id = e.target.dataset.blockId;
+          if (e.target.checked) completedBlocks[id] = true;
+          else delete completedBlocks[id];
+          saveBlocks();
+          updateOverallProgress();
+          renderDays();
+        });
+      });
+
+      // Not alanı olayları
+      grid.querySelectorAll('.day-note').forEach(ta => {
+        ta.addEventListener('input', (e) => {
+          const dayNum = e.target.dataset.noteDay;
+          dayNotes[dayNum] = e.target.value;
+          saveNotes();
+        });
+      });
+
+      // Özel video linki düzenleme / kaydetme olayları
+      grid.querySelectorAll('.edit-link-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const id = e.currentTarget.dataset.editLinkId;
+          editingLinkBlockId = editingLinkBlockId === id ? null : id;
+          renderDays();
+          if (editingLinkBlockId) {
+            setTimeout(() => {
+              const inp = document.getElementById(`link-input-${id}`);
+              if (inp) inp.focus();
+            }, 30);
+          }
+        });
+      });
+
+      grid.querySelectorAll('.cancel-link-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          editingLinkBlockId = null;
+          renderDays();
+        });
+      });
+
+      grid.querySelectorAll('.save-link-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const id = e.currentTarget.dataset.saveLinkId;
+          const inp = document.getElementById(`link-input-${id}`);
+          const val = (inp ? inp.value : '').trim();
+          if (val) {
+            customLinks[id] = val;
+            showToast('Video linki kaydedildi.');
+          } else {
+            delete customLinks[id];
+            showToast('Video linki kaldırıldı.');
+          }
+          saveCustomLinks();
+          editingLinkBlockId = null;
+          renderDays();
+        });
+      });
+    }
+
+    // --- Sıradaki Tamamlanmamış Günü Bul ---
+    function findNextIncompleteDay() {
+      const next = ALL_DAYS.find(day => day.blocks.some(b => !completedBlocks[b.id]));
+      if (!next) {
+        showToast('Tebrikler! 152 günün tamamı bitti.');
+        return;
+      }
+      activeTab = String(next.tabIndex);
+      searchQuery = '';
+      onlyIncomplete = false;
+      document.getElementById('searchInput').value = '';
+      document.getElementById('onlyIncompleteToggle').checked = false;
+      renderTabs();
+      setTimeout(() => {
+        const el = document.getElementById(`day-card-${next.dayNum}`);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          el.classList.add('ring-2', 'ring-indigo-500');
+          setTimeout(() => el.classList.remove('ring-2', 'ring-indigo-500'), 1800);
+        }
+      }, 60);
+      showToast(`Gün ${next.dayNum} (${next.label}) gösteriliyor.`);
+    }
+
+    // --- Deneme Takibi ---
+    function updateLiveTotalNet() {
+      const tr = parseFloat(document.getElementById('netTr').value) || 0;
+      const sos = parseFloat(document.getElementById('netSos').value) || 0;
+      const mat = parseFloat(document.getElementById('netMat').value) || 0;
+      const fen = parseFloat(document.getElementById('netFen').value) || 0;
+      document.getElementById('liveTotalNet').textContent = (tr + sos + mat + fen).toFixed(2);
+    }
+
+    function renderExams() {
+      const tbody = document.getElementById('examTableBody');
+      const emptyState = document.getElementById('examEmptyState');
+      tbody.innerHTML = '';
+
+      if (exams.length === 0) {
+        emptyState.classList.remove('hidden');
+        return;
+      }
+      emptyState.classList.add('hidden');
+
+      exams.forEach((exam, idx) => {
+        const total = (Number(exam.tr) + Number(exam.sos) + Number(exam.mat) + Number(exam.fen)).toFixed(2);
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-navy-800/40 transition';
+        tr.innerHTML = `
+          <td class="px-4 py-3 text-slate-200 whitespace-nowrap">${exam.date}</td>
+          <td class="px-4 py-3 text-center text-slate-300">${Number(exam.tr).toFixed(2)}</td>
+          <td class="px-4 py-3 text-center text-slate-300">${Number(exam.sos).toFixed(2)}</td>
+          <td class="px-4 py-3 text-center text-slate-300">${Number(exam.mat).toFixed(2)}</td>
+          <td class="px-4 py-3 text-center text-slate-300">${Number(exam.fen).toFixed(2)}</td>
+          <td class="px-4 py-3 text-center font-bold text-emerald-400">${total}</td>
+          <td class="px-4 py-3 text-right">
+            <button type="button" data-del-idx="${idx}" class="text-xs text-rose-400 hover:text-rose-300 transition cursor-pointer">
+              Sil
+            </button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      tbody.querySelectorAll('[data-del-idx]').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const i = Number(e.target.dataset.delIdx);
+          exams.splice(i, 1);
+          saveExams();
+          renderExams();
+          showToast('Deneme kaydı silindi.');
+        });
+      });
+    }
+
+    // --- Olay Dinleyicileri ---
+    document.querySelectorAll('.timer-block-btn').forEach(btn => {
+      btn.addEventListener('click', () => selectTimerBlock(Number(btn.dataset.block)));
+    });
+    document.getElementById('startPauseBtn').addEventListener('click', toggleTimer);
+    document.getElementById('resetTimerBtn').addEventListener('click', () => {
+      stopTimer();
+      remainingSeconds = TIMER_BLOCKS[activeBlockIndex].seconds;
+      renderTimer();
+    });
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeTab = btn.dataset.tab;
+        renderTabs();
+      });
+    });
+
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      renderDays();
+    });
+
+    document.getElementById('onlyIncompleteToggle').addEventListener('change', (e) => {
+      onlyIncomplete = e.target.checked;
+      renderDays();
+    });
+
+    document.getElementById('findNextDayBtn').addEventListener('click', findNextIncompleteDay);
+
+    ['netTr', 'netSos', 'netMat', 'netFen'].forEach(id => {
+      document.getElementById(id).addEventListener('input', updateLiveTotalNet);
+    });
+
+    document.getElementById('examForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const date = document.getElementById('examDate').value;
+      const tr = parseFloat(document.getElementById('netTr').value) || 0;
+      const sos = parseFloat(document.getElementById('netSos').value) || 0;
+      const mat = parseFloat(document.getElementById('netMat').value) || 0;
+      const fen = parseFloat(document.getElementById('netFen').value) || 0;
+
+      exams.unshift({ date, tr, sos, mat, fen });
+      saveExams();
+      renderExams();
+      e.target.reset();
+      document.getElementById('examDate').valueAsDate = new Date();
+      updateLiveTotalNet();
+      showToast('TYT deneme sonucu kaydedildi.');
+    });
+
+    // Sıfırlama Modalı
+    const resetModal = document.getElementById('resetModal');
+    document.getElementById('openResetModalBtn').addEventListener('click', () => resetModal.classList.remove('hidden'));
+    document.getElementById('cancelResetBtn').addEventListener('click', () => resetModal.classList.add('hidden'));
+    document.getElementById('confirmResetBtn').addEventListener('click', () => {
+      completedBlocks = {};
+      dayNotes = {};
+      exams = [];
+      customLinks = {};
+      localStorage.removeItem(STORAGE_KEY_BLOCKS);
+      localStorage.removeItem(STORAGE_KEY_NOTES);
+      localStorage.removeItem(STORAGE_KEY_EXAMS);
+      localStorage.removeItem(STORAGE_KEY_CUSTOM_LINKS);
+      resetModal.classList.add('hidden');
+      updateOverallProgress();
+      renderTabs();
+      showToast('Tüm veriler sıfırlandı.');
+    });
+
+    // İlk Kurulum
+    document.getElementById('examDate').valueAsDate = new Date();
+    renderPlaylistBar();
+    updateCountdown();
+    updateOverallProgress();
+    renderTimer();
+    renderTabs();
+  </script>
+</body>
+</html>
